@@ -3,7 +3,6 @@ from app.config import NOT_FOUND_ERR
 
 from app.models import Order, OrderItem
 from app.schemas import OrderCreateSchema, OrderReadSchema
-from app.catalog_client import CatalogClient
 
 
 class OrderService:

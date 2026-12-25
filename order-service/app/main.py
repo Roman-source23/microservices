@@ -8,6 +8,7 @@ from app.models import Base
 
 from app.schemas import OrderReadSchema, OrderCreateSchema
 from app.service import OrderService
+from app.dependencies import get_order_service
 
 
 @asynccontextmanager

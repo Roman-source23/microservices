@@ -32,3 +32,9 @@ class OrderReadSchema(BaseModel):
     items: list[OrderItemReadSchema]
 
 
+class PaymentReadSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+
+
