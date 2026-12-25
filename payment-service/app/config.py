@@ -5,12 +5,14 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
 
     database_url: str = (
-        'postgresql+psycopg2://catalog:catalog@127.0.0.1:5433/catalog'
+        'postgresql+asyncpg://payments:payments@payment-db:5433/payments'
     )
-
+    rabbitmq_url: str ='amqp://guest:guest@localhost:5672/'
+    payment_succeeded_routing_key: str = 'payment.succeeded'
+    payment_exchange_name: str = 'payment.events'
 
 settings = Settings()
 
 
-class NOT_FOUD_ERR(Exception):
+class NotFoundError(Exception):
     pass

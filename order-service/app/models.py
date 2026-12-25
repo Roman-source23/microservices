@@ -16,15 +16,15 @@ class Base(DeclarativeBase):
 class Order(Base):
     __tablename__ = "orders"
 
-user_id = Mapped[int]
-status: Mapped[str]
-total_amount: Mapped[int]
-created_at: Mapped[DateTime] = mapped_column(
-    DateTime(timezone=True),
-    server_default=func.now(),
-    nullable=False,
+    user_id = Mapped[int]
+    status: Mapped[str]
+    total_amount: Mapped[int]
+    created_at: Mapped[DateTime] = mapped_column(
+        DateTime(timezone=True),
+            server_default=func.now(),
+            nullable=False,
 )
-items: Mapped[list[OrderItem]] = relationship('OrderItem', back_populates="order")
+    items: Mapped[list[OrderItem]] = relationship('OrderItem', back_populates="order")
 
 
 class OrderItem(Base):
@@ -35,4 +35,7 @@ class OrderItem(Base):
     product_name: Mapped[str]
     quantity: Mapped[int]
     unit_price: Mapped[int]
-    order: Mapped[Order] = relationship('Order', back_populates="items")
+    order: Mapped[Order] = relationship(
+        'Order', 
+        back_populates="items",
+    )
