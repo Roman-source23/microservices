@@ -43,10 +43,9 @@ async def create_payment(
     payment = await payment_service.create(payload)
 
 
-    await payment_service.complete_payment(
+    return await payment_service.complete_payment(
         payment,
         order_id=payload.order_id,
-        user_id=payload.user_id,
         amount=payload.amount,
         exchange=request.app.state.payment_exchange
     )

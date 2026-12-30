@@ -16,7 +16,7 @@ class Base(DeclarativeBase):
 class Order(Base):
     __tablename__ = "orders"
 
-    user_id = Mapped[int]
+    user_id: Mapped[str | None] = mapped_column(String, nullable=True)
     status: Mapped[str]
     total_amount: Mapped[int]
     created_at: Mapped[DateTime] = mapped_column(

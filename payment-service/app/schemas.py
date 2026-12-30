@@ -1,3 +1,5 @@
+import uuid
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -36,14 +38,13 @@ class PaymentReadSchema(BaseModel):
 
     id: str
     order_id: str
-    user_id: int
+    status: str
     amount: int
 
 
 class PaymentCreateSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    user_id: int
     order_id: str
     amount: int
 

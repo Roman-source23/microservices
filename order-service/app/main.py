@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends
 from contextlib import asynccontextmanager
 
 
-from app.database import engine, get_db
+from app.database import engine
 from app.models import Base
 
 from app.schemas import OrderReadSchema, OrderCreateSchema
@@ -29,10 +29,10 @@ app = FastAPI(lifespan=lifespan)
 
 @app.get('/orders/{order_id}', response_model=OrderReadSchema)
 def get_order(
-        order_id:int,
+        order_id: str,
         order_service: OrderService = Depends(get_order_service),
 ):
-    return order_service.get(order_id)
+    return order_service.get_order(order_id)
 
 
 

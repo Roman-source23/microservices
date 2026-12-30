@@ -28,21 +28,26 @@ class OrderService:
                 'quantity': item.quantity,
                 'unit_price': product['price']
             })
-            total_amount = sum([product['unit_price'] * product['quantity']for product in products])
-            order = Order(user_id=order_data.user_id, status='CREATED', total_amount=total_amount)
-            self.session.add(order)
-            self.session.flush()
 
-            order.items = [OrderItem(order_id=order.id, **product) for product in products]
-            self.session.commit()
+        total_amount = sum(product['unit_price'] * product['quantity'] for product in products)
+        order = Order(
+            user_id=order_data.user_id,
+            status='CREATED',
+            total_amount=total_amount,
+        )
+        self.session.add(order)
+        self.session.flush()  # Генерирует order.id до вызова payment-service.
 
-            self.payment_client.create_payment(
-                order_id=order.id, 
-                user_id=order.user_id, 
-                amount=total_amount
-            )
+        order.items = [OrderItem(order_id=order.id, **product) for product in products]
+        self.session.commit()
 
-            return OrderReadSchema.model_validate(Order)
+        self.payment_client.create_payment(
+            order_id=order.id,
+            user_id=order.user_id,
+            amount=total_amount,
+        )
+
+        return OrderReadSchema.model_validate(order)
 
 
     def get_order(self, order_id: str):

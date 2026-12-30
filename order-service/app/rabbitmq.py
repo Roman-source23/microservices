@@ -15,7 +15,7 @@ async def handle_payment_event(message: AbstractRobustConnection):
         with SessionLocal() as session:
             order = session.get(Order, event['order_id'])
             order.status = 'paid'
-            session.commit()
+            await session.commit()
             
 
 async def connect_rabbitmq() -> AbstractRobustConnection:
